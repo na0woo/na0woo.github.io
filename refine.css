@@ -78,14 +78,17 @@ nav a[aria-current="page"]::before {
 .portfolio-links { gap: 2px; margin-inline-end: -.6rem; }
 .portfolio-links a {
   min-block-size: 18px;
-  font-size: 13px;
-  font-weight: 500;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
   line-height: 18px;
   letter-spacing: -.02em;
   word-spacing: -.06em;
 }
-.portfolio-links a:hover { color: var(--ink); }
+.portfolio-links a::after { content: "\2197"; margin-inline-start: .22em; font-weight: 500; transition: transform .2s; }
+.portfolio-links a:hover::after { transform: translate(2px, -2px); }
 nav a { letter-spacing: -.012em; word-spacing: -.06em; }
 @media (min-width: 65.0625rem) {
-  .portfolio-links { position: relative; inset-block-start: 10px; }
+  .portfolio-links { position: relative; inset-block-start: 11px; }
+  nav a { padding-block-start: 2px; } /* 로고 글자 아랫선에 맞춤 */
 }

@@ -21,18 +21,18 @@
 
   /* header = same as main site */
   header{position:sticky;top:0;z-index:5;background:var(--bg)}
-  header .in{display:flex;justify-content:space-between;align-items:center;height:70px}
-  .logo{font-size:19px;font-weight:700;letter-spacing:-.045em}
+  header .in{display:flex;justify-content:space-between;align-items:baseline;height:70px;padding-top:24px}
+  .logo{line-height:22px;font-size:19px;font-weight:700;letter-spacing:-.045em}
   .menu{display:flex;gap:16px;font-size:12px;font-weight:500;letter-spacing:-.01em;word-spacing:-.06em;color:var(--sub)}
-  .menu a{padding:10px 0}
+  .menu a{padding:10px 0;margin:-10px 0}
   .menu a:hover{color:var(--ink)}
 
   section{padding-top:8px}
-  section+section{padding-top:112px}
-  h2{font-size:20px;font-weight:400;letter-spacing:-.01em;margin-bottom:24px}
-  #short-form h2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+  section+section{padding-top:88px}
+  h2{font-size:17px;font-weight:400;letter-spacing:-.015em;margin-bottom:9px}
+  #short-form h2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
   h2 span{font-size:12px;color:var(--sub)}
-  .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin:0 0 12px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin:0 0 8px}
   .row i{font-style:normal;color:var(--mute);font-size:11px;letter-spacing:.03em}
 
   .t{position:relative;overflow:hidden;background:#111;cursor:pointer}
@@ -74,7 +74,7 @@
   .cset{display:flex;flex-direction:column}
   
   .cset.big{grid-row:span 2}.cset.big .t{aspect-ratio:4/5}
-  .gap{height:72px}
+  .gap{height:48px}
   .end{display:flex;justify-content:space-between;padding:96px 0 40px;font-size:11px;letter-spacing:.03em;color:var(--mute)}
   .end a:hover{color:var(--ink)}
 
