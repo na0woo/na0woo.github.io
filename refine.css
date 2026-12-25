@@ -85,8 +85,6 @@ nav a[aria-current="page"]::before {
   letter-spacing: -.02em;
   word-spacing: -.06em;
 }
-.portfolio-links a::after { content: "\2197"; margin-inline-start: .22em; font-weight: 500; transition: transform .2s; }
-.portfolio-links a:hover::after { transform: translate(2px, -2px); }
 nav a { letter-spacing: -.012em; word-spacing: -.06em; }
 @media (min-width: 65.0625rem) {
   .portfolio-links { position: relative; inset-block-start: 11px; }
