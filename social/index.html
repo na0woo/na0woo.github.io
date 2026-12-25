@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Content — na0woo</title>
+<meta property="og:title" content="na0woo — Social Content">
+<meta property="og:description" content="Short-form · Card News">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://na0woo.github.io/social/">
+<meta property="og:image" content="https://na0woo.github.io/social/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+  :root{--bg:#f5f5f2;--ink:#191b18;--sub:#555a52;--mute:#8a8b84;--w:1248px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,"Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .in{width:min(var(--w),calc(100% - 48px));margin:0 auto}
+
+  /* header = same as main site */
+  header{position:sticky;top:0;z-index:5;background:var(--bg)}
+  header .in{display:flex;justify-content:space-between;align-items:center;height:70px}
+  .logo{font-size:19px;font-weight:700;letter-spacing:-.045em}
+  .menu{display:flex;gap:28px;font-size:15px;font-weight:500;color:var(--sub)}
+  .menu a:hover{color:var(--ink)}
+
+  section{padding-top:8px}
+  section+section{padding-top:112px}
+  h2{font-size:20px;font-weight:400;letter-spacing:-.01em;margin-bottom:24px}
+  #short-form h2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+  h2 span{font-size:12px;color:var(--sub)}
+  .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin:0 0 12px}
+  .row i{font-style:normal;color:var(--mute);font-size:11px;letter-spacing:.03em}
+
+  .t{position:relative;overflow:hidden;background:#111;cursor:pointer}
+  .t img,.t video{position:relative;width:100%;height:100%;object-fit:cover;display:block}
+  .lbl{display:flex;justify-content:space-between;font-size:12px;line-height:16px;margin-top:8px;color:var(--sub)}
+  .lbl span{color:var(--mute);font-size:11px;letter-spacing:.03em}
+
+  /* short-form: 잘된 3편은 크게, 나머지 7편은 한 줄로 */
+  .best{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}
+  .more{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:20px}
+  .reel .lbl{gap:8px;white-space:nowrap}
+  .reel .t{aspect-ratio:9/16}
+  .reel .t video,.reel .t .pc{position:absolute;inset:0}
+  .pc{pointer-events:none;transition:opacity .2s}
+  .on .pc{opacity:0}
+  .t button{position:absolute;border:0;padding:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+  .t button:focus-visible,.seek:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+  .t svg{display:block;fill:currentColor}
+  .hit{inset:0;width:100%}
+  .hit svg{width:52px;height:52px;filter:drop-shadow(0 1px 8px rgba(0,0,0,.45));transition:transform .2s}
+  .t:hover .hit svg{transform:scale(1.12)}
+  .more .hit svg{width:38px;height:38px}
+  .playing .hit svg{display:none}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:72px;padding:0 6px 4px 12px;display:flex;align-items:flex-end;gap:2px;background:linear-gradient(to top,rgba(0,0,0,.6),transparent);pointer-events:none}
+  .bar>*{pointer-events:auto}
+  .bar button{position:static;flex:none;width:32px;height:36px}
+  .bar svg{width:18px;height:18px}
+  .seek{--p:0%;flex:1;min-width:0;height:36px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+  .seek::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,#fff var(--p),rgba(255,255,255,.4) var(--p))}
+  .seek::-moz-range-track{height:3px;background:linear-gradient(to right,#fff var(--p),rgba(255,255,255,.4) var(--p))}
+  .seek::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-4px;border-radius:50%;background:#fff}
+  .seek::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:#fff}
+
+  /* card news */
+  .pano{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pano .t,.car .t,.cset .t{aspect-ratio:3/4}
+  .car{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+  .sets{--cw:calc((100% - 71.2px) / 5.13333);display:grid;grid-template-columns:calc(var(--cw) * 2.13333 + 35.2px) repeat(3,minmax(0,1fr));gap:20px 12px;align-items:start}
+  .cset{display:flex;flex-direction:column}
+  
+  .cset.big{grid-row:span 2}.cset.big .t{aspect-ratio:4/5}
+  .gap{height:72px}
+  .end{display:flex;justify-content:space-between;padding:96px 0 40px;font-size:11px;letter-spacing:.03em;color:var(--mute)}
+  .end a:hover{color:var(--ink)}
+
+  .viewer{position:fixed;inset:0;background:rgba(10,10,10,.96);display:none;align-items:center;justify-content:center;z-index:9}
+  .viewer.on{display:flex}.viewer img{max-height:92vh;max-width:86vw}
+  .nb{position:fixed;top:50%;font-size:28px;color:#fff;opacity:.7;padding:20px;cursor:pointer;user-select:none;margin-top:-34px}
+  .nb:hover{opacity:1}
+
+  @media (max-width:900px){
+    .menu{gap:18px;font-size:14px}
+    .more{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(150px,24vw,200px);overflow-x:auto;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}
+  }
+  @media (max-width:600px){
+    .best{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .best .reel:first-child{grid-column:span 2}
+    .more{margin-top:28px}
+    .car{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sets{grid-template-columns:repeat(2,minmax(0,1fr))}.cset.big{grid-column:span 2;grid-row:auto}
+  }
+</style>
+</head>
+<body>
+<header><div class="in"><a class="logo" href="/">na0woo</a><nav class="menu"><a href="#short-form">Short-form</a><a href="#card-news">Card News</a></nav></div></header>
+
+<main class="in">
+<section id="short-form">
+  <h2>Short-form<span>기획·촬영·편집</span></h2>
+  <div class="best" id="best"></div>
+  <div class="more" id="more"></div>
+</section>
+
+<section id="card-news">
+  <h2>Card News</h2>
+  <div class="row"><span>Who Reads Your Skin?</span><i>Global</i></div>
+  <div class="pano" data-i="kr-01_who-reads-your-skin_01.jpg,kr-02_why-ai-dermatology_01.jpg,kr-03_read-first_01.jpg"></div>
+  <div class="car" data-i="kr-01_who-reads-your-skin_02.jpg,kr-01_who-reads-your-skin_03.jpg,kr-01_who-reads-your-skin_04.jpg"></div>
+  <div class="gap"></div>
+  <div class="row"><span>Lifestyle Series</span><i>TW · JP</i></div>
+  <div class="sets" id="sets"></div>
+</section>
+<footer class="end"><span>Na Young Woo</span><a href="mailto:duddn7641@naver.com">duddn7641@naver.com</a></footer>
+</main>
+
+<div class="viewer" id="v" onclick="this.classList.remove('on');this.innerHTML=''"></div>
+<script>
+const P="cards/";
+const SETS=[
+  ["tw-05_winter-street-food",6,"Winter Street Food","TW"],
+  ["tw-02_autumn-kpop-playlist",7,"Autumn K-pop Playlist","TW"],
+  ["jp-01_november-seoul-guide",6,"November Seoul Guide","JP"],
+  ["tw-01_halloween-seoul",4,"Halloween in Seoul","TW"],
+  ["tw-03_november-exhibitions",5,"November Exhibitions","TW"],
+  ["tw-04_pepero-day",6,"Pepero Day","TW"],
+  ["jp-02_seoul-mochi-shops",6,"Seoul Mochi Shops","JP"],
+];
+const v=document.getElementById("v");
+{
+  // 순서를 바꾸려면 줄을 옮기면 된다. 앞의 3편이 크게 나온다. [파일 이름, 제목, 나라]
+  const REELS=[
+    ["does-it-hurt","Does It Hurt?","JP"],
+    ["ulthera-small-face-skit","Ulthera V-line Skit","JP"],
+    ["ulthera-tip-skit","Ulthera Tip Skit","JP"],
+    ["nasolabial-skit","Nasolabial Skit","JP"],
+    ["treatment-intervals","Treatment Intervals","JP"],
+    ["skin-foods","Skin Foods","JP"],
+    ["whitening-vs-spots","Whitening Limits","JP"],
+    ["pigmentation-care","Pigment Care","JP"],
+    ["bbl-laser","BBL vs IPL","JP"],
+    ["douyin-creator-edit","Douyin Creator Edit","CN"],
+  ];
+  const ROW=3;
+  const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const PLAY=icon("M7 4.5v15l12.5-7.5z");
+  const FULL=icon("M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z");
+  const LOUD=icon("M4 9v6h4l5 4V5L8 9zM15.5 8.2v7.6a4.5 4.5 0 0 0 0-7.6zM15.5 4.6v2a6 6 0 0 1 0 10.8v2a8 8 0 0 0 0-14.8z");
+  const MUTE=icon("M4 9v6h4l5 4V5L8 9zM21 9.4 19.6 8 17.5 10.1 15.4 8 14 9.4l2.1 2.1L14 13.6l1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4-2.1-2.1z");
+
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const seen=new Set();
+  let auto=null;   // 소리 없이 돌아가는 영상
+  let live=null;   // 눌러서 보는 영상
+  let last=0;      // 자동 재생 순서
+
+  const items=REELS.map(([f,title,land],i)=>{
+    const el=document.createElement("div");
+    el.className="reel";
+    el.innerHTML=`<div class="t"><video src="reels/${f}.mp4" muted playsinline preload="none"></video><img class="pc" src="covers/${f}.jpg" alt="">
+      <button type="button" class="hit" aria-label="${title} 재생">${PLAY}</button>
+      <div class="bar"><input class="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="${title} 재생 위치">
+      <button type="button" class="snd" aria-label="${title} 소리">${MUTE}</button><button type="button" class="full" aria-label="${title} 전체 화면">${FULL}</button></div></div>
+      <div class="lbl">${title}<span>${land}</span></div>`;
+    document.getElementById(i<ROW?"best":"more").appendChild(el);
+    const q=s=>el.querySelector(s);
+    return {t:q(".t"),v:q("video"),hit:q(".hit"),seek:q(".seek"),snd:q(".snd"),full:q(".full")};
+  });
+
+  const fill=(o,x)=>{o.seek.value=x;o.seek.style.setProperty("--p",x*100+"%")};
+  const reset=o=>{
+    if(auto===o)auto=null;
+    if(live===o)live=null;
+    o.v.pause();o.v.muted=true;
+    if(o.v.readyState)o.v.currentTime=0;
+    o.t.classList.remove("on","playing");
+    fill(o,0);
+  };
+  const preview=o=>{
+    if(still||live||!o||auto===o)return;
+    if(auto)reset(auto);
+    auto=o;
+    o.v.play().catch(()=>{if(auto===o)reset(o)});
+  };
+  // 눌러서 보기. from을 주면 그 위치부터, 아니면 처음부터
+  const watch=(o,from=0)=>{
+    if(auto&&auto!==o)reset(auto);
+    if(live&&live!==o)reset(live);
+    auto=null;live=o;
+    o.v.muted=false;
+    const go=()=>{o.v.currentTime=from<1?from*o.v.duration:0};
+    if(o.v.readyState)go();else if(from)o.v.addEventListener("loadedmetadata",go,{once:true});
+    o.v.play().catch(()=>reset(o));
+  };
+  const nextLead=()=>{
+    for(let k=1;k<=ROW;k++){const i=(last+k)%ROW;if(seen.has(items[i].t)){last=i;return items[i]}}
+  };
+
+  items.forEach((o,i)=>{
+    const {t,v}=o;
+    v.addEventListener("playing",()=>t.classList.add("on","playing"));
+    v.addEventListener("pause",()=>t.classList.remove("playing"));
+    v.addEventListener("volumechange",()=>{o.snd.innerHTML=v.muted?MUTE:LOUD});
+    v.addEventListener("timeupdate",()=>{if(v.duration&&(auto===o||live===o))fill(o,v.currentTime/v.duration)});
+    v.addEventListener("ended",()=>{const a=auto===o;reset(o);if(a)preview(nextLead())});
+    o.hit.addEventListener("click",()=>{
+      if(live!==o)watch(o);
+      else if(v.paused)v.play();
+      else v.pause();
+    });
+    o.snd.addEventListener("click",()=>{
+      if(live===o)v.muted=!v.muted;
+      else watch(o,v.duration?v.currentTime/v.duration:0);
+    });
+    o.seek.addEventListener("input",()=>{
+      const x=+o.seek.value;
+      fill(o,x);
+      if(live===o){if(v.duration)v.currentTime=x*v.duration}
+      else watch(o,x);
+    });
+    // 재생 바를 맨 앞으로 당기면 표지로 돌아간다
+    o.seek.addEventListener("change",()=>{if(+o.seek.value<.01)reset(o)});
+    o.full.addEventListener("click",()=>{
+      if(live!==o)watch(o,v.duration?v.currentTime/v.duration:0);
+      if(v.requestFullscreen){v.controls=true;v.requestFullscreen().catch(()=>{v.controls=false})}
+      else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
+    });
+    t.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")preview(o)});
+    t.addEventListener("pointerleave",e=>{
+      if(e.pointerType!=="mouse"||auto!==o||o===items[last])return;
+      reset(o);
+      if(seen.has(items[last].t))preview(items[last]);
+    });
+  });
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)items.forEach(o=>{o.v.controls=false})});
+
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));
+    if(auto&&items.indexOf(auto)<ROW&&!seen.has(auto.t))reset(auto);
+    if(!auto&&!live){const i=items.findIndex(o=>seen.has(o.t));if(i>=0){last=i;preview(items[i])}}
+  },{threshold:.5});
+  items.slice(0,ROW).forEach(o=>io.observe(o.t));
+}
+const img=f=>`<div class="t" data-g="${P}${f}"><img loading="lazy" src="${P}${f}" alt=""></div>`;
+document.querySelectorAll('[data-i]').forEach(r=>{
+  const list=r.dataset.i.split(',');
+  r.innerHTML=list.map(img).join('');
+  r.querySelectorAll('.t').forEach((t,i)=>t.onclick=()=>gal(list.map(x=>P+x),i));
+});
+SETS.forEach(([k,n,name,c],j)=>{
+  const d=document.createElement("div");d.className="cset"+(j?"":" big");
+  d.innerHTML=`<div class="t"><img loading="lazy" src="${P}${k}_01.jpg" alt=""></div><div class="lbl">${name}<span>${c}</span></div>`;
+  d.querySelector(".t").onclick=()=>gal(Array.from({length:n},(_,i)=>`${P}${k}_0${i+1}.jpg`),0);
+  document.getElementById("sets").appendChild(d);
+});
+let G=[],gi=0;
+function gal(list,i){G=list;gi=i;v.innerHTML=`<img src="${G[gi]}">`+(G.length>1?`<span class="nb" style="left:2vw" onclick="event.stopPropagation();step(-1)">←</span><span class="nb" style="right:2vw" onclick="event.stopPropagation();step(1)">→</span>`:'');v.classList.add("on")}
+function step(d){gi=(gi+d+G.length)%G.length;v.querySelector("img").src=G[gi]}
+document.addEventListener("keydown",e=>{if(!v.classList.contains("on"))return;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);if(e.key==="Escape")v.click()});
+</script>
+</body>
+</html>

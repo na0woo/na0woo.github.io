@@ -1,0 +1,75 @@
+/* 상단 정리와 좌우 클릭 넘기기. styles.css 다음에 불러옵니다. */
+.site-header { border-bottom-color: transparent; grid-template-columns: 1fr auto 1fr; }
+.wordmark { justify-self: start; font-size: 1.1875rem; font-weight: 700; letter-spacing: -.045em; }
+.portfolio-links {
+  grid-area: pager;
+  justify-self: end;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  gap: 3px;
+}
+.portfolio-links a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-block-size: 20px;
+  padding-inline: .6rem;
+  color: #555a52;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+nav a { font-weight: 500; }
+nav a:hover, nav a[aria-current="page"] { background: none; box-shadow: none; color: var(--ink); }
+nav a[aria-current="page"] { position: relative; isolation: isolate; font-weight: 700; }
+nav a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: .375rem 0;
+  border-radius: .3rem;
+  background: var(--active);
+}
+@media (min-width: 48rem) {
+  nav { column-gap: clamp(.5rem, 1.12vw, .95rem); }
+}
+@media (min-width: 65.0625rem) {
+  nav a { font-size: .9375rem; }
+  nav a:is([data-section="poster-ad"], [data-section="epilogue"]) { margin-inline-start: .5rem; }
+}
+
+/* Prev, 번호, Next는 화면에서만 숨기고 키보드와 화면 낭독기용으로 남깁니다. */
+.pager:not(:focus-within) {
+  position: absolute; inline-size: 1px; block-size: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.pager:focus-within { position: absolute; inset-block-start: 100%; inset-inline-end: 0; background: var(--paper); }
+
+.picker-label { display: none; }
+
+@media (max-width: 65rem) { .site-header { grid-template-columns: 1fr auto; } }
+@media (max-width: 36rem) and (hover: none) and (pointer: coarse) {
+  .section-picker::after { display: none; }
+  .section-picker:not([hidden]) { justify-self: start; }
+  /* 실제 선택창은 16px 유지(아이폰 자동 확대 방지), 보이는 글자만 14px */
+  .section-picker select { position: absolute; inset: 0; z-index: 1; block-size: 100%; opacity: 0; }
+  .picker-label {
+    display: flex; align-items: center; gap: .45rem;
+    min-block-size: 2.75rem; padding-inline: .7rem;
+    border-radius: .3rem; background: var(--active);
+    font-size: .875rem; font-weight: 600;
+  }
+  .picker-label::after {
+    content: ""; inline-size: .34rem; block-size: .34rem;
+    border: solid var(--muted); border-width: 0 1.3px 1.3px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .section-picker:focus-within .picker-label { outline: 2px solid #386047; outline-offset: 2px; }
+}

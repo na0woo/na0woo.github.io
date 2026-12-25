@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Selected design work by Na Youngwoo.">
+  <title>na0woo</title>
+  <meta property="og:title" content="na0woo">
+  <meta property="og:description" content="Selected design work by Na Youngwoo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://na0woo.github.io/">
+  <meta property="og:image" content="https://na0woo.github.io/assets/01.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="855">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="refine.css">
+  <script src="gallery.js" defer></script>
+  <script src="refine.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#self-info" aria-label="na0woo, first page">na0woo</a>
+    <nav aria-label="Portfolio contents">
+      <a href="#self-info" data-section="self-info" aria-current="page">Self Info</a>
+      <a href="#contents" data-section="contents">Contents</a>
+      <a href="#poster-ad" data-section="poster-ad">Poster / Ad</a>
+      <a href="#cover" data-section="cover">Cover Design</a>
+      <a href="#typo-info" data-section="typo-info">Typo / Info</a>
+      <a href="#magazine-brand" data-section="magazine-brand">Magazine / Brand</a>
+      <a href="#epilogue" data-section="epilogue">Epilogue</a>
+    </nav>
+    <div class="pager" role="group" aria-label="Page navigation">
+      <button type="button" id="previous" aria-label="Previous page" disabled>Prev</button>
+      <output id="page-number" aria-live="polite" aria-atomic="true">01 / 30</output>
+      <button type="button" id="next" aria-label="Next page">Next</button>
+    </div>
+    <div class="portfolio-links">
+      <a class="behance" href="https://www.behance.net/7b44a2fc" target="_blank" rel="noopener">Behance</a>
+      <a class="social-link" href="/social">Social Content</a>
+    </div>
+    <div class="section-picker" hidden>
+      <select id="section-picker" aria-label="Portfolio section"></select>
+    </div>
+  </header>
+  <main aria-label="Portfolio">
+    <figure class="frame">
+      <img id="artwork" src="assets/01.jpg" alt="Self Infographics" width="1200" height="855" fetchpriority="high">
+    </figure>
+  </main>
+</body>
+</html>
