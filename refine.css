@@ -73,3 +73,19 @@ nav a[aria-current="page"]::before {
   }
   .section-picker:focus-within .picker-label { outline: 2px solid #386047; outline-offset: 2px; }
 }
+
+/* 오른쪽 링크: 로고와 같은 여백에 맞추고, 넓은 화면에서는 첫 줄을 메뉴 줄에 맞춥니다. */
+.portfolio-links { gap: 2px; margin-inline-end: -.6rem; }
+.portfolio-links a {
+  min-block-size: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -.02em;
+  word-spacing: -.06em;
+}
+.portfolio-links a:hover { color: var(--ink); }
+nav a { letter-spacing: -.012em; word-spacing: -.06em; }
+@media (min-width: 65.0625rem) {
+  .portfolio-links { position: relative; inset-block-start: 10px; }
+}
