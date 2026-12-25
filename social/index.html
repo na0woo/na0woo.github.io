@@ -21,16 +21,16 @@
 
   /* header = same as main site */
   header{position:sticky;top:0;z-index:5;background:var(--bg)}
-  header .in{display:flex;justify-content:space-between;align-items:baseline;height:70px;padding-top:24px}
+  header .in{display:flex;gap:28px;align-items:baseline;height:70px;padding-top:24px}
   .logo{line-height:22px;font-size:19px;font-weight:700;letter-spacing:-.045em}
   .menu{display:flex;gap:16px;font-size:12px;font-weight:500;letter-spacing:-.01em;word-spacing:-.06em;color:var(--sub)}
   .menu a{padding:10px 0;margin:-10px 0}
   .menu a:hover{color:var(--ink)}
 
-  section{padding-top:8px}
+  section{padding-top:22px}
   section+section{padding-top:88px}
   h2{font-size:17px;font-weight:400;letter-spacing:-.015em;margin-bottom:9px}
-  #short-form h2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  #short-form h2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
   h2 span{font-size:12px;color:var(--sub)}
   .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin:0 0 8px}
   .row i{font-style:normal;color:var(--mute);font-size:11px;letter-spacing:.03em}
@@ -42,7 +42,7 @@
 
   /* short-form: 잘된 3편은 크게, 나머지 7편은 한 줄로 */
   .best{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px}
-  .more{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:20px}
+  .more{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:40px}
   .reel .lbl{gap:8px;white-space:nowrap}
   .reel .t{aspect-ratio:9/16}
   .reel .t video,.reel .t .pc{position:absolute;inset:0}
@@ -90,7 +90,7 @@
   @media (max-width:600px){
     .best{grid-template-columns:repeat(2,minmax(0,1fr))}
     .best .reel:first-child{grid-column:span 2}
-    .more{margin-top:28px}
+    .more{margin-top:32px}
     .car{grid-template-columns:repeat(2,minmax(0,1fr))}
     .sets{grid-template-columns:repeat(2,minmax(0,1fr))}.cset.big{grid-column:span 2;grid-row:auto}
   }
