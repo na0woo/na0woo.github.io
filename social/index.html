@@ -21,17 +21,17 @@
 
   /* header = same as main site */
   header{position:sticky;top:0;z-index:5;background:var(--bg)}
-  header .in{display:flex;gap:28px;align-items:baseline;height:70px;padding-top:24px}
-  .logo{line-height:22px;font-size:19px;font-weight:700;letter-spacing:-.045em}
-  .menu{display:flex;gap:16px;font-size:12px;font-weight:500;letter-spacing:-.01em;word-spacing:-.06em;color:var(--sub)}
-  .menu a{padding:10px 0;margin:-10px 0}
-  .menu a:hover{color:var(--ink)}
+  header .in{height:70px;padding-top:24px}
+  .logo{display:inline-block;line-height:22px;font-size:19px;font-weight:700;letter-spacing:-.045em}
 
-  section{padding-top:22px}
+  section{padding-top:14px}
   section+section{padding-top:88px}
   h2{font-size:17px;font-weight:400;letter-spacing:-.015em;margin-bottom:9px}
-  #short-form h2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
-  h2 span{font-size:12px;color:var(--sub)}
+  .head{display:flex;align-items:baseline;gap:18px;margin-bottom:18px}
+  .head h2{margin:0}
+  .head a{font-size:17px;letter-spacing:-.015em;color:var(--mute);transition:color .2s}
+  .head a:hover{color:var(--ink)}
+  .head span{margin-left:auto;font-size:12px;color:var(--sub)}
   .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin:0 0 8px}
   .row i{font-style:normal;color:var(--mute);font-size:11px;letter-spacing:.03em}
 
@@ -84,7 +84,6 @@
   .nb:hover{opacity:1}
 
   @media (max-width:900px){
-    .menu{gap:14px}
     .more{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(150px,24vw,200px);overflow-x:auto;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}
   }
   @media (max-width:600px){
@@ -97,11 +96,11 @@
 </style>
 </head>
 <body>
-<header><div class="in"><a class="logo" href="/">na0woo</a><nav class="menu"><a href="#short-form">Short-form</a><a href="#card-news">Card News</a></nav></div></header>
+<header><div class="in"><a class="logo" href="/">na0woo</a></div></header>
 
 <main class="in">
 <section id="short-form">
-  <h2>Short-form<span>기획·촬영·편집</span></h2>
+  <div class="head"><h2>Short-form</h2><a href="#card-news">Card News</a><span>기획·촬영·편집</span></div>
   <div class="best" id="best"></div>
   <div class="more" id="more"></div>
 </section>
