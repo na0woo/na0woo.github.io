@@ -21,15 +21,14 @@
 
   /* header = same as main site */
   header{position:sticky;top:0;z-index:5;background:var(--bg)}
-  header .in{height:56px;padding-top:24px}
+  header .in{height:50px;padding-top:24px}
   .logo{display:inline-block;line-height:22px;font-size:19px;font-weight:700;letter-spacing:-.045em}
 
-  section{padding-top:6px}
+  section{padding-top:0}
   section+section{padding-top:88px}
-  h2{font-size:17px;font-weight:400;letter-spacing:-.015em;margin-bottom:9px}
-  .head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
-  .head h2{margin:0}
-  .head a{font-size:17px;letter-spacing:-.015em;color:var(--mute);transition:color .2s}
+  h2{font-size:13px;font-weight:500;letter-spacing:-.01em}
+  .head{display:flex;align-items:baseline;gap:10px;margin-bottom:16px;line-height:18px}
+  .head a,.head em{font-size:13px;font-style:normal;letter-spacing:-.01em;color:var(--mute);transition:color .2s}
   .head a:hover{color:var(--ink)}
   .head span{margin-left:auto;font-size:12px;color:var(--sub)}
   .row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin:0 0 8px}
@@ -106,8 +105,7 @@
 </section>
 
 <section id="card-news">
-  <h2>Card News</h2>
-  <div class="row"><span>Who Reads Your Skin?</span><i>Global</i></div>
+  <div class="head"><h2>Card News</h2><em>Who Reads Your Skin?</em><span>Global</span></div>
   <div class="pano" data-i="kr-01_who-reads-your-skin_01.jpg,kr-02_why-ai-dermatology_01.jpg,kr-03_read-first_01.jpg"></div>
   <div class="car" data-i="kr-01_who-reads-your-skin_02.jpg,kr-01_who-reads-your-skin_03.jpg,kr-01_who-reads-your-skin_04.jpg"></div>
   <div class="gap"></div>
