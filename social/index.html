@@ -54,7 +54,7 @@
   .hit svg{width:52px;height:52px;filter:drop-shadow(0 1px 8px rgba(0,0,0,.45));transition:transform .2s}
   .t:hover .hit svg{transform:scale(1.12)}
   .more .hit svg{width:38px;height:38px}
-  .playing .hit svg{display:none}
+  .playing .hit svg,.moving .hit svg{display:none}
   .bar{position:absolute;left:0;right:0;bottom:0;height:72px;padding:0 6px 4px 12px;display:flex;align-items:flex-end;gap:2px;background:linear-gradient(to top,rgba(0,0,0,.6),transparent);pointer-events:none}
   .bar>*{pointer-events:auto}
   .bar button{position:static;flex:none;width:32px;height:36px}
@@ -135,12 +135,12 @@ const v=document.getElementById("v");
     ["ulthera-small-face-skit","Ulthera V-line Skit","JP"],
     ["ulthera-tip-skit","Ulthera Tip Skit","JP"],
     ["nasolabial-skit","Nasolabial Skit","JP"],
+    ["douyin-creator-edit","Douyin Creator Edit","CN"],
     ["treatment-intervals","Treatment Intervals","JP"],
     ["skin-foods","Skin Foods","JP"],
     ["whitening-vs-spots","Whitening Limits","JP"],
     ["pigmentation-care","Pigment Care","JP"],
     ["bbl-laser","BBL vs IPL","JP"],
-    ["douyin-creator-edit","Douyin Creator Edit","CN"],
   ];
   const ROW=3;
   const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -154,11 +154,12 @@ const v=document.getElementById("v");
   let auto=null;   // 소리 없이 돌아가는 영상
   let live=null;   // 눌러서 보는 영상
   let last=0;      // 자동 재생 순서
+  let blocked=false; // 휴대폰이 자동 재생을 막았는지(절전 모드 등)
 
   const items=REELS.map(([f,title,land],i)=>{
     const el=document.createElement("div");
     el.className="reel";
-    el.innerHTML=`<div class="t"><video src="reels/${f}.mp4" muted playsinline preload="none"></video><img class="pc" src="covers/${f}.jpg" alt="">
+    el.innerHTML=`<div class="t"><video src="reels/${f}.mp4" muted playsinline preload="${i?"none":"auto"}"></video><img class="pc" src="covers/${f}.jpg" alt="">
       <button type="button" class="hit" aria-label="${title} 재생">${PLAY}</button>
       <div class="bar"><input class="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="${title} 재생 위치">
       <button type="button" class="snd" aria-label="${title} 소리">${MUTE}</button><button type="button" class="full" aria-label="${title} 전체 화면">${FULL}</button></div></div>
@@ -169,19 +170,42 @@ const v=document.getElementById("v");
   });
 
   const fill=(o,x)=>{o.seek.value=x;o.seek.style.setProperty("--p",x*100+"%")};
+  // 영상 자동 재생을 막는 브라우저에서는 첫 영상의 표지를 움직이는 이미지로 바꾼다
+  const moving=on=>{
+    const {t}=items[0],pc=t.querySelector(".pc"),f=`covers/${REELS[0][0]}.`;
+    if(on===pc.src.endsWith(".webp"))return;
+    pc.src=f+(on?"webp":"jpg");
+    t.classList.toggle("moving",on);
+  };
+  const refused=o=>{
+    if(auto!==o)return;
+    reset(o);blocked=true;
+    if(o===items[0])moving(true);
+  };
   const reset=o=>{
     if(auto===o)auto=null;
     if(live===o)live=null;
+    moving(false);
     o.v.pause();o.v.muted=true;
     if(o.v.readyState)o.v.currentTime=0;
     o.t.classList.remove("on","playing");
     fill(o,0);
   };
   const preview=o=>{
-    if(still||live||!o||auto===o)return;
+    // 첫 영상은 '동작 줄이기'가 켜져 있어도 소리 없이 재생한다
+    if((still&&o!==items[0])||live||!o||auto===o)return;
     if(auto)reset(auto);
     auto=o;
-    o.v.play().catch(()=>{if(auto===o)reset(o)});
+    o.v.play().catch(()=>refused(o));
+    if(o===items[0])setTimeout(()=>{if(auto===o&&!o.t.classList.contains("on"))moving(true)},3000);
+  };
+  // 화면에 보이는 맨 앞 영상을 재생
+  const start=()=>{
+    // 눌러 보다가 멈춰 둔 영상이 화면 밖에 있으면 정리한다
+    if(live&&live.v.paused){const r=live.t.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)reset(live)}
+    if(auto||live)return;
+    const i=items.findIndex(o=>seen.has(o.t));
+    if(i>=0){last=i;preview(items[i])}
   };
   // 눌러서 보기. from을 주면 그 위치부터, 아니면 처음부터
   const watch=(o,from=0)=>{
@@ -199,6 +223,7 @@ const v=document.getElementById("v");
 
   items.forEach((o,i)=>{
     const {t,v}=o;
+    v.muted=true;
     v.addEventListener("playing",()=>t.classList.add("on","playing"));
     v.addEventListener("pause",()=>t.classList.remove("playing"));
     v.addEventListener("volumechange",()=>{o.snd.innerHTML=v.muted?MUTE:LOUD});
@@ -238,9 +263,18 @@ const v=document.getElementById("v");
   const io=new IntersectionObserver(es=>{
     es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));
     if(auto&&items.indexOf(auto)<ROW&&!seen.has(auto.t))reset(auto);
-    if(!auto&&!live){const i=items.findIndex(o=>seen.has(o.t));if(i>=0){last=i;preview(items[i])}}
+    start();
   },{threshold:.5});
   items.slice(0,ROW).forEach(o=>io.observe(o.t));
+  // 막혔으면 화면을 처음 건드릴 때 다시 재생
+  addEventListener("touchend",()=>{if(blocked){blocked=false;start()}},{passive:true});
+  // 다른 앱이나 페이지에 갔다 오면 이어서 재생
+  const resume=()=>{
+    const o=auto;
+    if(!document.hidden&&o&&o.v.paused)o.v.play().catch(()=>refused(o));
+  };
+  document.addEventListener("visibilitychange",resume);
+  addEventListener("pageshow",resume);
 }
 const img=f=>`<div class="t" data-g="${P}${f}"><img loading="lazy" src="${P}${f}" alt=""></div>`;
 document.querySelectorAll('[data-i]').forEach(r=>{
