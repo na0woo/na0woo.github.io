@@ -87,6 +87,44 @@ nav a[aria-current="page"]::before {
 }
 nav a { letter-spacing: -.012em; word-spacing: -.06em; }
 @media (min-width: 65.0625rem) {
-  .portfolio-links { position: relative; inset-block-start: 11px; }
+  .portfolio-links { position: relative; inset-block-start: 1px; }
   nav a { padding-block-start: 2px; } /* 로고 글자 아랫선에 맞춤 */
+}
+
+/* 책 옆 색인 탭: 숏폼·카드뉴스로 가는 링크. 두께(32px), 글자 크기, 색은 메뉴의 현재 항목 칸과 같습니다. */
+.book { position: relative; max-inline-size: 100%; }
+.reels-tab {
+  position: absolute;
+  inset-block-start: calc(100% + 1px);
+  inset-inline-end: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 2rem;
+  padding-inline: 1rem;
+  border-radius: 0 0 .3rem .3rem;
+  background: var(--active);
+  color: var(--ink);
+  font-size: .9375rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.012em;
+  word-spacing: -.06em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.reels-tab:hover { background: #dce2d4; }
+/* 휴대폰: 보이는 두께는 그대로 두고 누를 수 있는 범위만 아래로 넓힙니다. */
+.reels-tab::after { content: ""; position: absolute; inset: 0 0 -.75rem; }
+@media (min-width: 60rem) {
+  .reels-tab {
+    inset-block-start: 2rem;
+    inset-inline: calc(100% + 1px) auto;
+    inline-size: 2rem;
+    block-size: auto;
+    padding: 1rem 0;
+    border-radius: 0 .3rem .3rem 0;
+  }
+  .reels-tab span { writing-mode: vertical-rl; }
+  .reels-tab::after { content: none; }
 }

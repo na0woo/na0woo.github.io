@@ -7,7 +7,7 @@
   const root = document.documentElement;
   const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.05;
   const buttonFor = (event) => (event.clientX < root.clientWidth / 2 ? previous : next);
-  const inHeader = (event) => event.target instanceof Element && event.target.closest('.site-header');
+  const inHeader = (event) => event.target instanceof Element && event.target.closest('.site-header, .reels-tab');
 
   // 화면 왼쪽 = 이전, 오른쪽 = 다음 (작품과 양옆 여백 모두)
   let down = null;

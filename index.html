@@ -14,9 +14,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="855">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="refine.css">
+  <link rel="stylesheet" href="refine.css?v=2">
   <script src="gallery.js" defer></script>
-  <script src="refine.js" defer></script>
+  <script src="refine.js?v=2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -37,7 +37,6 @@
     </div>
     <div class="portfolio-links">
       <a class="behance" href="https://www.behance.net/7b44a2fc" target="_blank" rel="noopener">Behance</a>
-      <a class="social-link" href="/social">Social Content</a>
     </div>
     <div class="section-picker" hidden>
       <select id="section-picker" aria-label="Portfolio section"></select>
@@ -45,7 +44,10 @@
   </header>
   <main aria-label="Portfolio">
     <figure class="frame">
-      <img id="artwork" src="assets/01.jpg" alt="Self Infographics" width="1200" height="855" fetchpriority="high">
+      <div class="book">
+        <img id="artwork" src="assets/01.jpg" alt="Self Infographics" width="1200" height="855" fetchpriority="high">
+        <a class="reels-tab" href="/social/"><span>Reels / Cards</span></a>
+      </div>
     </figure>
   </main>
 </body>
